@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☩ LENTEN TRACKER 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── Proxima Nova Light via system stack + Nunito Sans 200/300 as close match ── */
+:root {
+  /* LIGHT PALETTE */
+  --bg:       #f7f5f1;
+  --bg2:      #ffffff;
+  --bg3:      #f0ede7;
+  --surface:  #e8e4dc;
+  --border:   #ddd9d0;
+  --border2:  #c8c0b0;
+
+  --text:     #1a1714;
+  --text2:    #4a4438;
+  --text3:    #8a8070;
+  --muted:    #b8b0a0;
+
+  --accent:   #2a4a7f;     /* deep navy — primary */
+  --accent2:  #1e3660;
+  --accent3:  #4a72b0;
+
+  --gold:     #8a6010;
+  --gold2:    #b08020;
+  --gold3:    #d4a030;
+
+  --green:    #2a6030;
+  --green2:   #3a8040;
+  --green3:   #1e4820;
+  --green-bg: #eef6ee;
+  --green-br: #a0c8a0;
+
+  --red:      #8a2018;
+  --red2:     #b03028;
+  --red3:     #c84030;
+  --red-bg:   #fdf0ee;
+  --red-br:   #e0a090;
+
+  --amber:    #8a5010;
+  --amber2:   #b07020;
+  --amber3:   #c88020;
+  --amber-bg: #fdf5e8;
+  --amber-br: #e0c080;
+
+  --blue-bg:  #eef4fc;
+  --blue-br:  #90b8e0;
+  --blue2:    #2a6090;
+  --blue3:    #1a4870;
+
+  /* TYPE */
+  --font-body: 'Nunito Sans', 'Proxima Nova', -apple-system, sans-serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* subtle dot texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  opacity: .025;
+  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ════════════════════════════════
+   HEADER
+════════════════════════════════ */
+.header {
+  background: var(--bg2);
+  border-bottom: 2px solid var(--accent);
+  padding: 0 32px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 300;
+  height: 58px;
+}
+.header-logo {
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: 1rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-logo .cross { font-size: 1.1rem; color: var(--gold2); }
+.header-logo .sub {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  font-weight: 400;
+  border-left: 1px solid var(--border);
+  padding-left: 12px;
+}
+.header-date {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text3);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: flex; align-items: center;
+}
+
+/* ════════════════════════════════
+   TABS
+════════════════════════════════ */
+.tabs {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky; top: 58px; z-index: 200;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0 24px;
+  height: 44px;
+  background: transparent; border: none;
+  color: var(--text3);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.tab-btn:hover { color: var(--accent); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ════════════════════════════════
+   LAYOUT
+════════════════════════════════ */
+.container { max-width: 1040px; margin: 0 auto; padding: 36px 24px; position: relative; z-index: 1; }
+
+.sec-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 4px;
+}
+.sec-title {
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: 2rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+.sec-sub {
+  font-size: 0.88rem;
+  color: var(--text3);
+  font-weight: 300;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+hr.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* ════════════════════════════════
+   BUTTONS
+════════════════════════════════ */
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 11px 22px;
+  border: 1px solid;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-navy { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-navy:hover { background: var(--accent2); border-color: var(--accent2); }
+.btn-outline { background: transparent; border-color: var(--border2); color: var(--text2); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-red { background: var(--red2); border-color: var(--red2); color: #fff; }
+
+/* ════════════════════════════════
+   FAST-TYPE BADGES — CLICKABLE
+════════════════════════════════ */
+.ft-badge {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  user-select: none;
+  transition: opacity 0.15s, transform 0.1s;
+  position: relative;
+}
+.ft-badge:hover { opacity: 0.75; transform: translateY(-1px); }
+.ft-badge .info-dot {
+  width: 13px; height: 13px;
+  background: currentColor;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.5rem; color: #fff;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.ft-strict { background: #fdf0ee; border-color: var(--red-br);  color: var(--red2); }
+.ft-dry    { background: var(--amber-bg); border-color: var(--amber-br); color: var(--amber); }
+.ft-oil    { background: var(--green-bg); border-color: var(--green-br); color: var(--green); }
+.ft-fish   { background: var(--blue-bg);  border-color: var(--blue-br);  color: var(--blue3); }
+.ft-holy   { background: #f9f0f8; border-color: #d0a0c8; color: #7a2868; }
+.ft-pascha { background: #fffbe8; border-color: var(--amber-br); color: var(--gold); }
+.ft-first  { background: #fde8e8; border-color: #e88080; color: #8a1010; }
+
+/* ════════════════════════════════
+   FAST INFO MODAL
+════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(26,23,20,.35);
+  backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 3px;
+  padding: 32px 36px;
+  max-width: 520px; width: 100%;
+  position: relative;
+  animation: slideUp 0.2s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,.12);
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.modal-close {
+  position: absolute; top: 14px; right: 16px;
+  background: none; border: none;
+  color: var(--text3); cursor: pointer; font-size: 1.1rem;
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; transition: background 0.1s;
+}
+.modal-close:hover { background: var(--bg3); color: var(--text); }
+.modal-kicker { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+.modal-title { font-family: var(--font-body); font-weight: 200; font-size: 1.5rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.modal-note { font-size: 0.85rem; color: var(--text3); font-style: italic; line-height: 1.65; background: var(--bg3); padding: 11px 14px; border-radius: 2px; margin-bottom: 18px; }
+.modal-section { margin-bottom: 16px; }
+.modal-section-title { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+.modal-list { list-style: none; }
+.modal-list li { font-size: 0.87rem; color: var(--text2); padding: 5px 0; border-bottom: 1px solid var(--bg3); display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; }
+.modal-list li:last-child { border-bottom: none; }
+.ml-ok::before  { content: '✓'; color: var(--green2); font-family: var(--font-mono); font-size: 0.65rem; flex-shrink: 0; margin-top: 2px; }
+.ml-no::before  { content: '✕'; color: var(--red2);   font-family: var(--font-mono); font-size: 0.65rem; flex-shrink: 0; margin-top: 2px; }
+.ml-info::before{ content: '·'; color: var(--text3);  font-family: var(--font-mono); font-size: 0.9rem;  flex-shrink: 0; }
+.modal-days-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.mds-badge { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 2px; }
+
+/* ════════════════════════════════
+   FOOD CHECKER
+════════════════════════════════ */
+.checker-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.api-key-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 2px; padding: 10px 14px; margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.api-key-bar label {
+  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text3); white-space: nowrap;
+}
+.api-key-bar input {
+  flex: 1; min-width: 180px;
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 2px; padding: 6px 10px;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--text);
+  outline: none; transition: border-color 0.15s;
+}
+.api-key-bar input:focus { border-color: var(--accent); }
+.api-status {
+  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em;
+  padding: 3px 9px; border-radius: 2px; white-space: nowrap;
+}
+.as-demo   { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-br); }
+.as-custom { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-br); }
+.api-link { font-family: var(--font-mono); font-size: 0.58rem; color: var(--accent3); text-decoration: none; }
+.api-link:hover { text-decoration: underline; }
+
+.search-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.food-input {
+  flex: 1; background: var(--bg);
+  border: 1.5px solid var(--border2); border-radius: 2px;
+  padding: 12px 16px; color: var(--text);
+  font-family: var(--font-body); font-weight: 300; font-size: 0.96rem;
+  outline: none; transition: border-color 0.15s;
+}
+.food-input:focus { border-color: var(--accent); background: var(--bg2); }
+.food-input::placeholder { color: var(--muted); font-style: italic; }
+
+/* live search results dropdown */
+.live-results {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 2px; margin-bottom: 12px; display: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  max-height: 280px; overflow-y: auto;
+}
+.live-results.show { display: block; }
+.lr-item {
+  padding: 11px 16px; border-bottom: 1px solid var(--bg3);
+  cursor: pointer; display: flex; align-items: center; gap: 12px;
+  transition: background 0.1s;
+}
+.lr-item:last-child { border-bottom: none; }
+.lr-item:hover { background: var(--bg3); }
+.lr-name { font-size: 0.88rem; color: var(--text); flex: 1; line-height: 1.35; font-weight: 300; }
+.lr-brand { font-family: var(--font-mono); font-size: 0.58rem; color: var(--text3); }
+.lr-kcal { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); font-weight: 700; white-space: nowrap; }
+.lr-loading { padding: 14px 16px; font-style: italic; color: var(--text3); font-size: 0.87rem; display: flex; align-items: center; gap: 10px; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* result card */
+.result-card { border-radius: 3px; padding: 20px 24px; margin-bottom: 14px; display: none; animation: slideDown 0.2s ease; }
+@keyframes slideDown { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+.result-card.show { display: block; }
+.rc-allowed { background: var(--green-bg); border: 1px solid var(--green-br); }
+.rc-banned  { background: var(--red-bg);   border: 1px solid var(--red-br); }
+.rc-caution { background: var(--amber-bg); border: 1px solid var(--amber-br); }
+.rc-fish    { background: var(--blue-bg);  border: 1px solid var(--blue-br); }
+.rc-unknown { background: var(--bg3);      border: 1px solid var(--border); }
+
+.rc-top { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+.rc-icon { font-size: 2rem; flex-shrink: 0; line-height: 1; }
+.rc-body { flex: 1; }
+.rc-verdict { font-family: var(--font-body); font-weight: 600; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.rc-allowed .rc-verdict { color: var(--green3); }
+.rc-banned  .rc-verdict { color: var(--red2); }
+.rc-caution .rc-verdict { color: var(--amber); }
+.rc-fish    .rc-verdict { color: var(--blue3); }
+.rc-unknown .rc-verdict { color: var(--text2); }
+.rc-reason { font-size: 0.87rem; color: var(--text2); line-height: 1.65; }
+.rc-days { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dp { font-family: var(--font-mono); font-size: 0.57rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; }
+.dp-ok     { background: var(--green-bg); color: var(--green2); border: 1px solid var(--green-br); }
+.dp-no     { background: var(--red-bg);   color: var(--red2);   border: 1px solid var(--red-br); }
+.dp-fish   { background: var(--blue-bg);  color: var(--blue2);  border: 1px solid var(--blue-br); }
+.dp-caution{ background: var(--amber-bg); color: var(--amber2); border: 1px solid var(--amber-br); }
+
+/* nutrition panel */
+.nutri-panel {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 3px; padding: 18px 20px; margin-top: 12px;
+}
+.nutri-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.nutri-source { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; }
+.ns-usda { background: #e8f0fc; color: var(--accent); border: 1px solid var(--blue-br); }
+.ns-off  { background: #f0f8e8; color: var(--green); border: 1px solid var(--green-br); }
+.ns-local{ background: var(--bg3); color: var(--text3); border: 1px solid var(--border); }
+.nutri-name { font-size: 0.92rem; font-weight: 600; color: var(--text); flex: 1; line-height: 1.3; }
+.nutri-serving { font-family: var(--font-mono); font-size: 0.58rem; color: var(--text3); }
+.nutri-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 8px; }
+.ns { background: var(--bg2); border: 1px solid var(--border); border-radius: 2px; padding: 10px; text-align: center; }
+.ns-val { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+.ns-unit { font-family: var(--font-mono); font-size: 0.55rem; color: var(--text3); }
+.ns-lbl  { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-top: 3px; }
+
+/* quick reference grid */
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+.qcard { background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; padding: 16px; }
+.qcard h4 { font-family: var(--font-mono); font-size: 0.57rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+.qh-ok     { color: var(--green2); }
+.qh-no     { color: var(--red2); }
+.qh-fish   { color: var(--blue2); }
+.qh-caution{ color: var(--amber2); }
+.qcard ul  { list-style: none; }
+.qcard li  { font-size: 0.84rem; color: var(--text2); font-weight: 300; padding: 4px 0; border-bottom: 1px solid var(--bg3); cursor: pointer; display: flex; align-items: center; gap: 7px; transition: color 0.1s; }
+.qcard li:last-child { border-bottom: none; }
+.qcard li:hover { color: var(--accent); }
+.qi-ok     li::before { content:'✓'; color:var(--green2); font-family:var(--font-mono); font-size:.62rem; flex-shrink:0; }
+.qi-no     li::before { content:'✕'; color:var(--red2);   font-family:var(--font-mono); font-size:.62rem; flex-shrink:0; }
+.qi-fish   li::before { content:'⟁'; color:var(--blue2);  font-family:var(--font-mono); font-size:.62rem; flex-shrink:0; }
+.qi-caution li::before{ content:'△'; color:var(--amber2); font-family:var(--font-mono); font-size:.62rem; flex-shrink:0; }
+
+/* ════════════════════════════════
+   LOGGER
+════════════════════════════════ */
+.date-nav {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 3px; padding: 14px 20px; margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04); flex-wrap: wrap;
+}
+.dnav-btn { background: var(--bg); border: 1px solid var(--border2); border-radius: 2px; color: var(--text2); cursor: pointer; padding: 6px 14px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; transition: all 0.15s; }
+.dnav-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dnav-date { font-family: var(--font-body); font-weight: 200; font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); flex: 1; text-align: center; }
+
+.logger-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.lcard { background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; padding: 22px; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+.lcard h3 { font-family: var(--font-body); font-weight: 200; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.fl { margin-bottom: 12px; }
+.fl label { display: block; font-family: var(--font-mono); font-size: 0.57rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+.finput, .fsel, .ftx {
+  width: 100%; background: var(--bg); border: 1px solid var(--border2);
+  border-radius: 2px; padding: 9px 12px; color: var(--text);
+  font-family: var(--font-body); font-weight: 300; font-size: 0.9rem;
+  outline: none; transition: border-color 0.15s;
+}
+.finput:focus, .fsel:focus, .ftx:focus { border-color: var(--accent); background: var(--bg2); }
+.finput::placeholder { color: var(--muted); font-style: italic; }
+.fsel option { background: var(--bg2); }
+.ftx { resize: vertical; min-height: 68px; }
+
+.log-entries { margin-top: 4px; }
+.le {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 2px; padding: 11px 14px; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 10px;
+  animation: slideDown 0.15s ease;
+}
+.le-type { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); min-width: 68px; }
+.le-food { font-size: 0.88rem; color: var(--text); flex: 1; font-weight: 300; line-height: 1.4; }
+.le-kcal { font-family: var(--font-mono); font-size: 0.62rem; color: var(--accent3); white-space: nowrap; }
+.le-del  { background: none; border: none; color: var(--muted); cursor: pointer; padding: 2px 6px; font-size: 0.85rem; transition: color 0.1s; }
+.le-del:hover { color: var(--red2); }
+.le-empty { font-style: italic; color: var(--muted); font-size: 0.87rem; padding: 12px 0; text-align: center; }
+
+/* ════════════════════════════════
+   WEEKLY GRID
+════════════════════════════════ */
+.wk-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.wk-title { font-family: var(--font-body); font-weight: 200; font-size: 0.92rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); flex: 1; text-align: center; }
+.wk-summary {
+  display: flex; gap: 0; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 3px; margin-bottom: 14px; overflow: hidden;
+}
+.wks-item { flex: 1; padding: 12px 18px; border-right: 1px solid var(--border); }
+.wks-item:last-child { border-right: none; }
+.wks-label { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); margin-bottom: 3px; }
+.wks-val { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+.wks-push { padding: 12px 16px; display: flex; align-items: center; }
+.delta-pos { color: var(--red2); }
+.delta-neg { color: var(--green2); }
+.delta-zero{ color: var(--text3); }
+
+.grid-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 3px; background: var(--bg2); box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+.grid-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+.grid-table th {
+  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text3); padding: 12px 14px;
+  text-align: left; background: var(--bg3);
+  border-bottom: 2px solid var(--border); border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+.grid-table th:last-child { border-right: none; }
+.grid-table th.today-col { background: #eef3fb; color: var(--accent); }
+.grid-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--bg3);
+  border-right: 1px solid var(--bg3); vertical-align: top;
+  font-size: 0.84rem; color: var(--text2); font-weight: 300; min-width: 90px;
+}
+.grid-table td:last-child { border-right: none; }
+.grid-table tr:last-child td { border-bottom: none; }
+.grid-table .row-label {
+  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text3); background: var(--bg3);
+  min-width: 90px; border-right: 2px solid var(--border) !important;
+  font-weight: 700;
+}
+.grid-table td.today-col { background: #fafcff; }
+.cell-sport { color: var(--green2); font-weight: 400; }
+.cell-weight { font-family: var(--font-mono); color: var(--accent); font-weight: 700; }
+
+/* ════════════════════════════════
+   CHART
+════════════════════════════════ */
+.chart-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; padding: 24px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+.chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+.chart-title { font-family: var(--font-body); font-weight: 200; font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.chart-legend { display: flex; gap: 16px; }
+.cl-item { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.57rem; color: var(--text3); letter-spacing: 0.08em; }
+.cl-line { width: 18px; height: 2px; border-radius: 1px; }
+#weightChart { width: 100%; height: 260px; }
+.chart-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; margin-top: 16px; }
+.cstat { background: var(--bg2); padding: 14px 16px; }
+.cstat-label { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+.cstat-val { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; }
+
+/* ════════════════════════════════
+   SHEETS SETUP
+════════════════════════════════ */
+.setup-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 3px; padding: 26px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+.setup-card h3 { font-family: var(--font-body); font-weight: 200; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.setup-card p { font-size: 0.87rem; color: var(--text3); margin-bottom: 14px; font-weight: 300; line-height: 1.65; }
+.steps-list { list-style: none; margin-bottom: 18px; }
+.steps-list li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--bg3); font-size: 0.87rem; color: var(--text2); font-weight: 300; line-height: 1.55; }
+.steps-list li:last-child { border-bottom: none; }
+.step-n { font-family: var(--font-mono); font-size: 0.65rem; color: var(--bg2); background: var(--accent); border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.code-block { background: var(--bg); border: 1px solid var(--border); border-radius: 2px; padding: 18px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text2); line-height: 1.75; overflow: auto; max-height: 320px; white-space: pre; }
+
+/* ════════════════════════════════
+   TOAST
+════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--text); color: var(--bg2);
+  border-radius: 3px; padding: 12px 20px;
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em;
+  z-index: 9999; transform: translateY(80px); opacity: 0;
+  transition: all 0.25s ease; max-width: 320px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.t-ok  { background: var(--green3); color: #fff; }
+.toast.t-err { background: var(--red2); color: #fff; }
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media (max-width: 600px) {
+  .container { padding: 20px 14px; }
+  .search-row { flex-direction: column; }
+  .logger-grid { grid-template-columns: 1fr; }
+  .wk-summary { flex-direction: column; }
+  .wks-item { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="header-logo">
+    <span class="cross">☩</span>
+    <span>LENTEN TRACKER</span>
+    <span class="sub">GREAT LENT 2026 · 23 FEB – 12 APR</span>
+  </div>
+  <div class="header-date" id="headerDate"></div>
+</header>
+
+<!-- ═══ TABS ═══ -->
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showTab('checker',this)">Food Checker</button>
+  <button class="tab-btn" onclick="showTab('logger',this)">Daily Log</button>
+  <button class="tab-btn" onclick="showTab('weekly',this)">Weekly Grid</button>
+  <button class="tab-btn" onclick="showTab('chart',this)">Weight Chart</button>
+  <button class="tab-btn" onclick="showTab('sheets',this)">Google Sheets</button>
+</nav>
+
+<!-- ════════════════════════════════
+     FAST-TYPE MODAL
+════════════════════════════════ -->
+<div class="modal-overlay" id="fastModal" onclick="if(event.target===this)closeFastModal()">
+  <div class="modal-box" id="fastModalBox">
+    <button class="modal-close" onclick="closeFastModal()">✕</button>
+    <div class="modal-kicker" id="mm-kicker"></div>
+    <div class="modal-title" id="mm-title"></div>
+    <div class="modal-note" id="mm-note"></div>
+    <div id="mm-body"></div>
+    <div class="modal-days-strip" id="mm-days"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 1 — FOOD CHECKER
+══════════════════════════════════════════════ -->
+<div id="tab-checker" class="tab-panel active">
+<div class="container">
+  <div class="sec-kicker">Six protocols · personalised restrictions</div>
+  <div class="sec-title">FOOD CHECKER</div>
+  <div class="sec-sub">Live nutritional data from USDA FoodData Central &amp; Open Food Facts — cross-checked against your exact restrictions</div>
+
+  <div class="checker-box">
+    <!-- API key bar -->
+    <div class="api-key-bar">
+      <label>USDA API KEY</label>
+      <input type="text" id="usdaKeyInput" placeholder="Paste your free key here (or use DEMO_KEY)" />
+      <span class="api-status" id="apiStatus">DEMO MODE</span>
+      <a class="api-link" href="https://fdc.nal.usda.gov/api-key-signup/" target="_blank">Get free key →</a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-row">
+      <input type="text" class="food-input" id="foodInput"
+        placeholder="Type any food: buckwheat, tomato, olive oil, cod…"
+        oninput="onFoodInput()" onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="btn btn-navy" onclick="doSearch()">CHECK FOOD</button>
+    </div>
+
+    <!-- Live dropdown -->
+    <div class="live-results" id="liveResults"></div>
+
+    <!-- Restriction verdict -->
+    <div class="result-card" id="resultCard">
+      <div class="rc-top">
+        <div class="rc-icon" id="rcIcon"></div>
+        <div class="rc-body">
+          <div class="rc-verdict" id="rcVerdict"></div>
+          <div class="rc-reason" id="rcReason"></div>
+          <div class="rc-days" id="rcDays"></div>
+        </div>
+      </div>
+      <div class="nutri-panel" id="nutriPanel" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Quick reference -->
+  <div style="font-family:var(--font-mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;">Quick Reference — click any food to check it</div>
+  <div class="quick-grid">
+    <div class="qcard qi-ok">
+      <h4 class="qh-ok">✓ Always Allowed</h4>
+      <ul>
+        <li onclick="checkSpecific('buckwheat')">Buckwheat groats</li>
+        <li onclick="checkSpecific('courgette')">Courgette / zucchini</li>
+        <li onclick="checkSpecific('rocket arugula')">Rocket / arugula</li>
+        <li onclick="checkSpecific('cucumber')">Cucumber</li>
+        <li onclick="checkSpecific('butter lettuce')">Butter lettuce</li>
+        <li onclick="checkSpecific('endive')">Endive / chicory</li>
+        <li onclick="checkSpecific('dinosaur kale')">Dinosaur kale</li>
+        <li onclick="checkSpecific('carrot')">Carrot (boiled)</li>
+        <li onclick="checkSpecific('fresh grapes')">Grapes (fresh)</li>
+        <li onclick="checkSpecific('cantaloupe melon')">Cantaloupe melon</li>
+        <li onclick="checkSpecific('blueberries fresh')">Blueberries (fresh)</li>
+        <li onclick="checkSpecific('sea salt')">Sea salt</li>
+      </ul>
+    </div>
+    <div class="qcard qi-no">
+      <h4 class="qh-no">✕ Always Banned</h4>
+      <ul>
+        <li onclick="checkSpecific('white rice')">Rice (user excluded)</li>
+        <li onclick="checkSpecific('onion raw')">Onion (all forms)</li>
+        <li onclick="checkSpecific('garlic')">Garlic (FODMAP)</li>
+        <li onclick="checkSpecific('lentils')">Lentils (FODMAP)</li>
+        <li onclick="checkSpecific('chickpeas')">Chickpeas (FODMAP)</li>
+        <li onclick="checkSpecific('tofu')">Tofu (histamine)</li>
+        <li onclick="checkSpecific('raw tomato')">Tomatoes (histamine)</li>
+        <li onclick="checkSpecific('spinach raw')">Spinach (oxalate)</li>
+        <li onclick="checkSpecific('avocado')">Avocado (histamine)</li>
+        <li onclick="checkSpecific('almonds')">Almonds (oxalate)</li>
+        <li onclick="checkSpecific('wine alcohol')">Alcohol / wine</li>
+        <li onclick="checkSpecific('bread wheat')">Wheat / bread</li>
+      </ul>
+    </div>
+    <div class="qcard qi-fish">
+      <h4 class="qh-fish">⟁ Fish Days Only</h4>
+      <ul>
+        <li onclick="checkSpecific('fresh cod fillet')">Fresh cod</li>
+        <li onclick="checkSpecific('fresh haddock')">Fresh haddock</li>
+        <li onclick="checkSpecific('fresh sole')">Fresh sole</li>
+        <li onclick="checkSpecific('fresh salmon fillet')">Fresh salmon</li>
+      </ul>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:.14em;color:var(--text3);margin-bottom:7px;">APR 7 (ANNUNCIATION) · APR 12 (PALM SUNDAY)</div>
+        <div style="font-size:.82rem;color:var(--text3);font-style:italic;font-weight:300;">Buy same-day from fishmonger. Cook within 2 hours. Never store.</div>
+      </div>
+    </div>
+    <div class="qcard qi-caution">
+      <h4 class="qh-caution">△ Oil Days Only (Sat/Sun)</h4>
+      <ul>
+        <li onclick="checkSpecific('extra virgin olive oil')">Olive oil</li>
+        <li onclick="checkSpecific('coconut oil')">Coconut oil</li>
+        <li onclick="checkSpecific('butternut squash')">Butternut squash (≤75g)</li>
+        <li onclick="checkSpecific('roasted carrot')">Roasted carrot</li>
+        <li onclick="checkSpecific('steamed kale')">Kale + oil</li>
+      </ul>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="font-family:var(--font-mono);font-size:.55rem;letter-spacing:.14em;color:var(--text3);margin-bottom:7px;">SATURDAY · SUNDAY</div>
+        <div style="font-size:.82rem;color:var(--text3);font-style:italic;font-weight:300;">Two full meals permitted with wine &amp; olive oil.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 2 — DAILY LOG
+══════════════════════════════════════════════ -->
+<div id="tab-logger" class="tab-panel">
+<div class="container">
+  <div class="sec-kicker">Day-by-day tracking</div>
+  <div class="sec-title">DAILY LOG</div>
+  <div class="sec-sub">Log meals, exercise and weight — saved in your browser</div>
+
+  <div class="date-nav">
+    <button class="dnav-btn" onclick="changeDay(-1)">← PREV</button>
+    <div class="dnav-date" id="logDate"></div>
+    <span id="logFastBadge"></span>
+    <button class="dnav-btn" onclick="changeDay(1)">NEXT →</button>
+    <button class="dnav-btn" onclick="goToday()" style="margin-left:auto;">TODAY</button>
+  </div>
+
+  <div class="logger-grid">
+    <div class="lcard">
+      <h3>Log a Meal</h3>
+      <div class="fl">
+        <label>Meal Type</label>
+        <select class="fsel" id="mealType">
+          <option value="BREAKFAST">Breakfast</option>
+          <option value="LUNCH" selected>Lunch</option>
+          <option value="DINNER">Dinner</option>
+          <option value="SNACK">Snack</option>
+        </select>
+      </div>
+      <div class="fl">
+        <label>Food / Description</label>
+        <input type="text" class="finput" id="mealInput" placeholder="e.g. 80g buckwheat + courgette" onkeydown="if(event.key==='Enter')addMeal()">
+      </div>
+      <div class="fl">
+        <label>Calories (optional)</label>
+        <input type="number" class="finput" id="mealKcal" placeholder="e.g. 240">
+      </div>
+      <button class="btn btn-navy" style="width:100%" onclick="addMeal()">ADD MEAL</button>
+    </div>
+
+    <div class="lcard">
+      <h3>Exercise &amp; Weight</h3>
+      <div class="fl">
+        <label>Sport / Exercise</label>
+        <input type="text" class="finput" id="sportInput" placeholder="e.g. Upper body resistance, 55 min">
+      </div>
+      <div class="fl">
+        <label>Weight (kg)</label>
+        <input type="number" class="finput" id="weightInput" step="0.1" placeholder="e.g. 51.4">
+      </div>
+      <div class="fl">
+        <label>Notes</label>
+        <textarea class="ftx" id="notesInput" placeholder="Energy, mood, how you felt…"></textarea>
+      </div>
+      <button class="btn btn-navy" style="width:100%" onclick="saveDay()">SAVE DAY</button>
+    </div>
+  </div>
+
+  <div style="font-family:var(--font-mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;">Today's Entries</div>
+  <div class="log-entries" id="logEntries"></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 3 — WEEKLY GRID
+══════════════════════════════════════════════ -->
+<div id="tab-weekly" class="tab-panel">
+<div class="container">
+  <div class="sec-kicker">Your spreadsheet format</div>
+  <div class="sec-title">WEEKLY GRID</div>
+  <div class="sec-sub">Matching your Google Sheets layout exactly — Mon–Sun, Breakfast · Lunch · Dinner · Sports · Weight</div>
+
+  <div class="wk-nav">
+    <button class="dnav-btn" onclick="changeWeek(-1)">← PREV WEEK</button>
+    <div class="wk-title" id="weekTitle"></div>
+    <button class="dnav-btn" onclick="changeWeek(1)">NEXT WEEK →</button>
+  </div>
+
+  <div class="wk-summary">
+    <div class="wks-item"><div class="wks-label">Week Start</div><div class="wks-val" id="wkStart">—</div></div>
+    <div class="wks-item"><div class="wks-label">Week End</div><div class="wks-val" id="wkEnd">—</div></div>
+    <div class="wks-item"><div class="wks-label">Weight Start</div><div class="wks-val" id="wkWS">—</div></div>
+    <div class="wks-item"><div class="wks-label">Weight End</div><div class="wks-val" id="wkWE">—</div></div>
+    <div class="wks-item"><div class="wks-label">Delta</div><div class="wks-val" id="wkDelta">—</div></div>
+    <div class="wks-push"><button class="btn btn-outline" onclick="pushWeekToSheets()" style="font-size:.58rem">⬆ PUSH TO SHEETS</button></div>
+  </div>
+
+  <div class="grid-wrap">
+    <table class="grid-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th id="gh0"></th><th id="gh1"></th><th id="gh2"></th>
+          <th id="gh3"></th><th id="gh4"></th><th id="gh5"></th><th id="gh6"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">BREAKFAST</td>
+          <td id="g0B"></td><td id="g1B"></td><td id="g2B"></td>
+          <td id="g3B"></td><td id="g4B"></td><td id="g5B"></td><td id="g6B"></td>
+        </tr>
+        <tr>
+          <td class="row-label">LUNCH</td>
+          <td id="g0L"></td><td id="g1L"></td><td id="g2L"></td>
+          <td id="g3L"></td><td id="g4L"></td><td id="g5L"></td><td id="g6L"></td>
+        </tr>
+        <tr>
+          <td class="row-label">DINNER</td>
+          <td id="g0D"></td><td id="g1D"></td><td id="g2D"></td>
+          <td id="g3D"></td><td id="g4D"></td><td id="g5D"></td><td id="g6D"></td>
+        </tr>
+        <tr>
+          <td class="row-label">SPORTS</td>
+          <td id="g0S" class="cell-sport"></td><td id="g1S" class="cell-sport"></td><td id="g2S" class="cell-sport"></td>
+          <td id="g3S" class="cell-sport"></td><td id="g4S" class="cell-sport"></td><td id="g5S" class="cell-sport"></td><td id="g6S" class="cell-sport"></td>
+        </tr>
+        <tr>
+          <td class="row-label">WEIGHT</td>
+          <td id="g0W" class="cell-weight"></td><td id="g1W" class="cell-weight"></td><td id="g2W" class="cell-weight"></td>
+          <td id="g3W" class="cell-weight"></td><td id="g4W" class="cell-weight"></td><td id="g5W" class="cell-weight"></td><td id="g6W" class="cell-weight"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 4 — WEIGHT CHART
+══════════════════════════════════════════════ -->
+<div id="tab-chart" class="tab-panel">
+<div class="container">
+  <div class="sec-kicker">Monthly overview</div>
+  <div class="sec-title">WEIGHT CHART</div>
+  <div class="sec-sub">Your weight trend across Lent — matching your spreadsheet chart format</div>
+
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+    <button class="dnav-btn" onclick="changeChartMonth(-1)">← PREV</button>
+    <div style="font-family:var(--font-body);font-weight:200;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);flex:1;text-align:center;" id="chartMonthLabel"></div>
+    <button class="dnav-btn" onclick="changeChartMonth(1)">NEXT →</button>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-header">
+      <div class="chart-title" id="chartTitle"></div>
+      <div class="chart-legend">
+        <div class="cl-item"><div class="cl-line" style="background:var(--red2)"></div>WEIGHT</div>
+        <div class="cl-item"><div class="cl-line" style="background:var(--muted);border-top:1px dashed var(--muted);height:0"></div>TREND</div>
+      </div>
+    </div>
+    <canvas id="weightChart"></canvas>
+    <div class="chart-stats" id="chartStats"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 5 — GOOGLE SHEETS
+══════════════════════════════════════════════ -->
+<div id="tab-sheets" class="tab-panel">
+<div class="container">
+  <div class="sec-kicker">Automatic sync</div>
+  <div class="sec-title">GOOGLE SHEETS</div>
+  <div class="sec-sub">Connects to your spreadsheet — pushes weekly grids and monthly weight charts automatically</div>
+
+  <div class="setup-card">
+    <h3>Step 1 — Connect Your Sheet</h3>
+    <p>You need a Google Apps Script Web App as a receiver. Takes 5 minutes once.</p>
+    <ol class="steps-list">
+      <li><span class="step-n">1</span>Open your Google Sheet → <strong>Extensions → Apps Script</strong></li>
+      <li><span class="step-n">2</span>Delete all existing code. Paste the Apps Script code from the box below.</li>
+      <li><span class="step-n">3</span><strong>Deploy → New Deployment → Web App</strong></li>
+      <li><span class="step-n">4</span>Set "Who has access" to <strong>"Anyone"</strong> → Deploy</li>
+      <li><span class="step-n">5</span>Copy the Web App URL and paste it below.</li>
+    </ol>
+    <div class="fl" style="margin-bottom:10px;">
+      <label style="font-family:var(--font-mono);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:4px;">WEB APP URL</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" class="finput" id="sheetsUrl" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1">
+        <button class="btn btn-navy" onclick="saveSheetsUrl()">SAVE</button>
+      </div>
+      <div id="sheetsUrlStatus" style="margin-top:8px;"></div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:18px;margin-top:18px;">
+      <div style="font-family:var(--font-mono);font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+        <span>Apps Script Code</span>
+        <button class="btn btn-outline" style="font-size:.55rem;padding:5px 12px;" onclick="copyScript()">COPY</button>
+      </div>
+      <pre class="code-block" id="appsScriptCode"></pre>
+    </div>
+  </div>
+
+  <div class="setup-card">
+    <h3>Step 2 — Sync Data</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <button class="btn btn-navy" onclick="pushWeekToSheets()">⬆ Push Current Week</button>
+      <button class="btn btn-outline" onclick="pushAllToSheets()">⬆ Push All Data</button>
+      <button class="btn btn-outline" onclick="testSheets()">⚡ Test Connection</button>
+    </div>
+    <div id="syncStatus"></div>
+  </div>
+
+  <div class="setup-card">
+    <h3>Data Management</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-outline" onclick="exportJSON()">⬇ Download Backup</button>
+      <button class="btn btn-red" onclick="clearAll()" style="font-size:.62rem">🗑 Clear All Data</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  CORRECT ORTHODOX LENTEN FASTING SCHEDULE (Typikon of St Sabbas)
+//
+//  Week 1 (Feb 23-28) — Extra strict:
+//    Mon Feb 23 (Clean Monday): complete fast / water only
+//    Tue Feb 24: xerophagy/dry eating (no oil, no wine)
+//    Wed Feb 25: strict fast — no food until after Presanctified Liturgy
+//    Thu Feb 26: xerophagy/dry eating
+//    Fri Feb 27: strict fast — no food until after Presanctified Liturgy
+//    Sat Feb 28: wine & oil, 2 meals
+//
+//  Weeks 2–6 (general Lenten rule):
+//    Mon: xerophagy (dry eating — no oil, no wine, 1 meal afternoon)
+//    Tue: xerophagy (dry eating)
+//    Wed: STRICT fast (no food until evening Presanctified Liturgy)
+//    Thu: xerophagy (dry eating)
+//    Fri: STRICT fast (no food until evening)
+//    Sat: wine & oil, 2 meals
+//    Sun: wine & oil, 2 meals
+//
+//  Special feast days (weekdays weeks 2-6, oil+wine permitted):
+//    Feb 24: Finding of the Head of St John the Baptist → OIL
+//    Mar 9:  Holy Forty Martyrs of Sebaste → OIL
+//
+//  Holy Week (Apr 13-18):
+//    Apr 13 (Holy Mon): xerophagy, 1 meal
+//    Apr 14 (Holy Tue): xerophagy, 1 meal
+//    Apr 15 (Holy Wed): strict fast until evening
+//    Apr 16 (Holy Thu): 1 meal, wine & oil permitted
+//    Apr 17 (Holy Fri): COMPLETE FAST
+//    Apr 18 (Holy Sat): bread + water + wine ONLY (NO OIL — unique Saturday)
+//
+//  Pascha Apr 19: Fast completely broken
+//
+//  Fish permitted ONLY on:
+//    Apr 7  (Annunciation — falls on Tuesday, week 6 of Lent)
+//    Apr 11 (Lazarus Saturday — fish roe/caviar + oil + wine)
+//    Apr 12 (Palm Sunday — fish + oil + wine)
+// ═══════════════════════════════════════════════════════════════
+
+const FAST_TYPES = {
+  // Key: 'YYYY-MM-DD', Value: type string
+  '2026-02-23': 'clean_monday',
+  '2026-02-24': 'oil',          // Finding of Head of St John — oil permitted
+  '2026-02-25': 'strict',
+  '2026-02-26': 'dry',
+  '2026-02-27': 'strict',
+  '2026-02-28': 'oil',          // Saturday
+  '2026-03-01': 'oil',          // Sunday — Week 1 of Lent
+  '2026-03-09': 'oil',          // Holy 40 Martyrs — weekday oil exception
+  '2026-04-07': 'fish',         // Annunciation (Tuesday) — FISH
+  '2026-04-11': 'fish_roe',     // Lazarus Saturday — fish roe + oil
+  '2026-04-12': 'fish',         // Palm Sunday — FISH
+  '2026-04-13': 'holy_dry',     // Holy Monday
+  '2026-04-14': 'holy_dry',     // Holy Tuesday
+  '2026-04-15': 'holy_strict',  // Holy Wednesday
+  '2026-04-16': 'holy_thu',     // Holy Thursday — wine & oil
+  '2026-04-17': 'holy_fri',     // Great Friday — complete fast
+  '2026-04-18': 'holy_sat',     // Holy Saturday — bread+water+wine, NO OIL
+  '2026-04-19': 'pascha',       // Pascha — fast broken!
+};
+
+function getFastType(d) {
+  const dt = d instanceof Date ? d : new Date(d);
+  const iso = dt.toISOString().slice(0,10);
+
+  // Check special dates first
+  if (FAST_TYPES[iso]) {
+    return FAST_TYPES[iso];
+  }
+
+  // General Lenten rule (weeks 2-6)
+  const dow = dt.getDay(); // 0=Sun, 1=Mon...6=Sat
+  if (dow === 3 || dow === 5) return 'strict'; // Wed & Fri
+  if (dow === 1 || dow === 2 || dow === 4) return 'dry'; // Mon, Tue, Thu
+  if (dow === 6 || dow === 0) return 'oil'; // Sat & Sun
+
+  return 'oil';
+}
+
+const FAST_INFO = {
+  clean_monday: {
+    label: 'CLEAN MONDAY',
+    cls: 'ft-first',
+    kicker: 'First Day of Great Lent · Feb 23',
+    title: 'CLEAN MONDAY',
+    note: 'The first day of Great Lent. Traditionally the strictest day. Ideally a complete fast from all food — water only. If health requires eating, plain dry foods only (bread, raw vegetables, water).',
+    allowed: ['Water','Plain bread (if health requires)','Raw vegetables (if health requires)'],
+    banned: ['All cooked food','Oil','Wine','Fish','Dairy','Eggs','Meat'],
+    schedule: ['Complete fast from all food','If unable: one very small meal of plain bread + vegetables after sunset'],
+    days: ['23 Feb 2026 only']
+  },
+  dry: {
+    label: 'DRY EATING',
+    cls: 'ft-dry',
+    kicker: 'Xerophagy — Mon · Tue · Thu (weeks 2–6)',
+    title: 'DRY EATING (XEROPHAGY)',
+    note: 'Xerophagy literally means "dry eating". No oil, no wine. One meal in the afternoon/evening. Raw or water-cooked vegetables, fruit, bread, and non-vertebrate seafood (shellfish, octopus — though these don\'t fit your restrictions).',
+    allowed: ['Buckwheat groats (raw-soaked overnight or cooked in water only — NO oil)','All raw vegetables: cucumber, rocket, courgette ribbons, endive, lettuce','Boiled vegetables: courgette, carrot (discard water)','Fresh fruit: grapes, cantaloupe, blueberries, mango','Sea salt, fresh herbs','Peppermint tea, rooibos tea, water'],
+    banned: ['Olive oil (strictly forbidden on dry days)','Wine','Fish with backbone','Meat','Dairy','Eggs','Rice (your restriction)','Onion (your restriction)'],
+    schedule: ['No food before afternoon/early evening (after Vespers)','One meal only','Your plan: 3 smaller meals spread across day for health management'],
+    days: ['Mon · Tue · Thu in weeks 2–6 of Lent']
+  },
+  strict: {
+    label: 'STRICT FAST',
+    cls: 'ft-strict',
+    kicker: 'Wed & Fri — No food until evening',
+    title: 'STRICT FAST DAY',
+    note: 'Wednesday (betrayal of Christ) and Friday (Crucifixion) are the strictest fast days. No food until after the evening Presanctified Liturgy. No oil, no wine. Same food rules as dry eating but eating is delayed until evening.',
+    allowed: ['Buckwheat (plain, no oil — after evening Liturgy)','Boiled vegetables (after evening)','Raw vegetables (after evening)','Fresh fruit (after evening)','Sea salt, water, herbal tea (any time)'],
+    banned: ['Olive oil','Wine','Fish','Meat','Dairy','Eggs','Rice (your restriction)','Onion (your restriction)'],
+    schedule: ['Total fast until after evening Liturgy (approximately 6–8pm)','Then one meal: xerophagy foods only, no oil, no wine','Your plan: 2–3 small portions after noon for health'],
+    days: ['Every Wednesday and Friday throughout Lent (weeks 1–6)']
+  },
+  oil: {
+    label: 'WINE & OIL',
+    cls: 'ft-oil',
+    kicker: 'Saturday & Sunday — two full meals',
+    title: 'WINE & OIL DAY',
+    note: 'Saturday and Sunday are days of joy — the Typikon permits two full meals with olive oil and wine. Meat, fish (except on feast days), dairy and eggs remain forbidden throughout Lent.',
+    allowed: ['Buckwheat (cooked with olive oil)','All permitted vegetables — roasted, pan-fried, steamed with oil','Fresh fruit','Sea salt, fresh herbs','Olive oil (freely)','Moderate wine (though your histamine protocol means you should skip wine)','Herbal teas'],
+    banned: ['Meat (all — until Pascha)','Fish (except Annunciation Apr 7, Lazarus Sat Apr 11, Palm Sun Apr 12)','Dairy','Eggs','Rice (your restriction)','Onion (your restriction)','Wine (your histamine restriction overrides the typikon permission)'],
+    schedule: ['Two full meals: around midday and in the evening','No time restriction on eating','Your plan: 870 kcal target with oil across meals'],
+    days: ['Every Saturday and Sunday throughout Lent (except Holy Saturday)']
+  },
+  fish: {
+    label: 'FISH DAY',
+    cls: 'ft-fish',
+    kicker: 'Annunciation (Apr 7) · Palm Sunday (Apr 12)',
+    title: 'FISH DAY',
+    note: 'Fish with backbone is permitted only on the Feast of the Annunciation (Apr 7) and Palm Sunday (Apr 12). These are the two highest-protein days of all 48 days of Lent. BUY FISH SAME-DAY FRESH from a fishmonger.',
+    allowed: ['Fresh cod (buy same morning)','Fresh haddock (buy same morning)','Fresh sole / plaice (buy same morning)','Fresh salmon (buy same morning)','All permitted vegetables with oil','Buckwheat with oil','Olive oil freely','Wine (typikon permits — histamine risk, your choice)'],
+    banned: ['Canned/tinned fish (high histamine)','Smoked fish (high histamine)','Frozen fish (histamine risk)','Meat','Dairy','Eggs','Rice (your restriction)','Onion (your restriction)'],
+    schedule: ['Full meals with oil and wine (typikon)','Cook fish within 2 hours of purchase','Never store cooked fish — discard all leftovers','High protein: ~77g protein on fish days (vs 18–25g on regular days)'],
+    days: ['Apr 7 (Annunciation — Tuesday)', 'Apr 12 (Palm Sunday)']
+  },
+  fish_roe: {
+    label: 'LAZARUS SAT',
+    cls: 'ft-fish',
+    kicker: 'Lazarus Saturday · Apr 11',
+    title: 'LAZARUS SATURDAY',
+    note: 'The Saturday before Palm Sunday. Fish roe (tarama/caviar) is specifically permitted by the Typikon on this day — along with oil and wine. Fresh whole fish with backbone is traditionally NOT permitted (unlike Annunciation and Palm Sunday), only fish roe.',
+    allowed: ['Fish roe / tarama — if it passes your histamine check (fresh only)','All permitted vegetables with oil','Buckwheat with oil','Olive oil','Wine (typikon permits)'],
+    banned: ['Whole fish with backbone (not permitted on Lazarus Saturday per typikon)','Meat','Dairy','Eggs','Rice (your restriction)','Onion (your restriction)'],
+    schedule: ['Two meals with oil and wine','Caviar/roe if tolerated — freshness critical for histamine'],
+    days: ['11 Apr 2026 only']
+  },
+  holy_dry: {
+    label: 'HOLY WEEK',
+    cls: 'ft-holy',
+    kicker: 'Holy Monday · Holy Tuesday',
+    title: 'HOLY MONDAY / TUESDAY',
+    note: 'Holy Week is the most intense fasting period of the year. Holy Monday and Tuesday follow xerophagy rules but with even greater strictness — ideally one meal only, late in the day.',
+    allowed: ['Buckwheat (plain, no oil)','Raw vegetables','Boiled vegetables (no oil)','Fresh fruit','Water, herbal tea'],
+    banned: ['Oil','Wine','Fish','Meat','Dairy','Eggs','Rice','Onion'],
+    schedule: ['One meal only, in the evening after Bridegroom Matins service','No training during Holy Week'],
+    days: ['Apr 13 (Holy Monday)', 'Apr 14 (Holy Tuesday)']
+  },
+  holy_strict: {
+    label: 'HOLY WEDNESDAY',
+    cls: 'ft-holy',
+    kicker: 'Holy Wednesday · Great Unction',
+    title: 'HOLY WEDNESDAY',
+    note: 'Holy Wednesday — the day of the Holy Unction service. Strict fast until evening. After the Liturgy of Holy Unction, one small meal of xerophagy foods.',
+    allowed: ['Buckwheat (plain, no oil — after Unction service)','Boiled vegetables (no oil)','Water, herbal tea (any time)'],
+    banned: ['Oil','Wine','Fish','Meat','Dairy','Eggs','Rice','Onion'],
+    schedule: ['Complete fast until evening Unction service','One small meal after service'],
+    days: ['15 Apr 2026']
+  },
+  holy_thu: {
+    label: 'HOLY THURSDAY',
+    cls: 'ft-holy',
+    kicker: 'Last Supper — wine & oil permitted',
+    title: 'HOLY THURSDAY',
+    note: 'Commemorates the Last Supper. The Typikon permits one meal with wine and olive oil in memory of the Lord\'s supper. Then complete fast begins from Thursday evening through Holy Friday.',
+    allowed: ['Buckwheat with oil','Permitted vegetables with oil','Olive oil','Wine (one cup, in remembrance)'],
+    banned: ['Fish','Meat','Dairy','Eggs','Rice','Onion'],
+    schedule: ['One meal with wine and oil, taken after the Divine Liturgy of St Basil','Complete fast begins from Thursday evening — continue through all of Great Friday'],
+    days: ['16 Apr 2026']
+  },
+  holy_fri: {
+    label: 'GREAT FRIDAY',
+    cls: 'ft-holy',
+    kicker: 'Crucifixion — complete fast',
+    title: 'GREAT FRIDAY',
+    note: 'The most solemn fast day of the entire Orthodox year. A complete fast from all food and drink is the ideal. If health absolutely requires food, plain bread and water after the evening Vespers with the Epitaphion procession.',
+    allowed: ['Water (any time)','If health requires: plain bread + water after evening Vespers only'],
+    banned: ['All food (ideally)','Oil','Wine','Fish','Meat','Dairy','Eggs'],
+    schedule: ['Complete fast from all food ideally','If health requires: tiny amount of bread + water after sunset/Vespers only','No training'],
+    days: ['17 Apr 2026']
+  },
+  holy_sat: {
+    label: 'HOLY SATURDAY',
+    cls: 'ft-holy',
+    kicker: 'The only Saturday with no oil',
+    title: 'HOLY SATURDAY',
+    note: 'Holy Saturday is unique — the only Saturday in the entire Orthodox year when olive oil is NOT permitted. After the morning Liturgy of St Basil: bread, dried fruit, and wine only. Fast continues through the day in anticipation of Pascha.',
+    allowed: ['Plain bread','Dried fruit (histamine risk — be careful)','Wine (one cup after Liturgy)','Water'],
+    banned: ['Olive oil (NO OIL — unique rule for this Saturday)','Fish','Meat','Dairy','Eggs','Rice','Onion'],
+    schedule: ['After morning Liturgy of St Basil: bread + wine only','Continue fasting through the day','The Paschal fast is broken at the Resurrection Liturgy around midnight'],
+    days: ['18 Apr 2026']
+  },
+  pascha: {
+    label: 'PASCHA ☩',
+    cls: 'ft-pascha',
+    kicker: 'Christ is Risen! Fast completely broken',
+    title: 'HOLY PASCHA',
+    note: 'Christ is Risen! The Great Lenten fast is completely and joyfully broken. All foods are permitted again. For your protocols: introduce new foods carefully — your system has been on severe restriction for 48 days.',
+    allowed: ['ALL FOODS — the fast is over!','For your protocols: fresh meat, eggs, GF bread, fresh fish','Introduce dairy and other foods gradually'],
+    banned: ['Nothing forbidden — feast with joy!','But be careful reintroducing: aged cheese (histamine), legumes (FODMAP) — go slowly after 48 days of restriction'],
+    schedule: ['Fast broken after midnight Paschal Liturgy','BRIGHT WEEK follows — no fasting for the entire week','Resume normal eating gradually'],
+    days: ['19 Apr 2026']
+  }
+};
+
+// ═══════════════════════════════════════════
+//  FAST MODAL
+// ═══════════════════════════════════════════
+function openFastModal(type) {
+  const info = FAST_INFO[type];
+  if (!info) return;
+  document.getElementById('mm-kicker').textContent = info.kicker;
+  document.getElementById('mm-title').textContent = info.title;
+  document.getElementById('mm-note').textContent = info.note;
+
+  let html = '';
+  if (info.allowed?.length) {
+    html += `<div style="margin-bottom:14px;">
+      <div style="font-family:var(--font-mono);font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);">PERMITTED FOODS</div>
+      <ul class="modal-list">`;
+    info.allowed.forEach(i => html += `<li class="ml-ok">${i}</li>`);
+    html += `</ul></div>`;
+  }
+  if (info.banned?.length) {
+    html += `<div style="margin-bottom:14px;">
+      <div style="font-family:var(--font-mono);font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);">NOT PERMITTED</div>
+      <ul class="modal-list">`;
+    info.banned.forEach(i => html += `<li class="ml-no">${i}</li>`);
+    html += `</ul></div>`;
+  }
+  if (info.schedule?.length) {
+    html += `<div>
+      <div style="font-family:var(--font-mono);font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);">SCHEDULE / NOTES</div>
+      <ul class="modal-list">`;
+    info.schedule.forEach(i => html += `<li class="ml-info">${i}</li>`);
+    html += `</ul></div>`;
+  }
+
+  document.getElementById('mm-body').innerHTML = html;
+
+  let daysHtml = '';
+  const bg = info.cls.replace('ft-', '');
+  info.days?.forEach(d => {
+    const style = `background:var(--bg3);color:var(--text2);border:1px solid var(--border);font-family:var(--font-mono);font-size:.57rem;letter-spacing:.08em;padding:3px 10px;border-radius:2px;`;
+    daysHtml += `<span style="${style}">${d}</span>`;
+  });
+  document.getElementById('mm-days').innerHTML = daysHtml;
+
+  document.getElementById('fastModal').classList.add('show');
+}
+function closeFastModal() {
+  document.getElementById('fastModal').classList.remove('show');
+}
+
+function makeFastBadge(type) {
+  const info = FAST_INFO[type];
+  if (!info) return '';
+  return `<span class="ft-badge ${info.cls}" onclick="openFastModal('${type}')" title="Click for full fasting rules">
+    ${info.label}
+    <span class="info-dot">i</span>
+  </span>`;
+}
+
+// ═══════════════════════════════════════════
+//  FOOD DATABASE (local)
+// ═══════════════════════════════════════════
+const LOCAL_FOOD = {
+  // ALWAYS ALLOWED
+  allowed: {
+    'buckwheat': { reason: 'Your primary carb — passes all 6 protocols. Medium oxalate but lower than spinach/nuts. Keep ≤100g cooked per meal. ALWAYS cook fresh — never reheat stored buckwheat (histamine rises). On dry days: soak raw groats in cold water overnight.', days: ['strict (no oil)','dry (raw-soaked)','oil','fish'] },
+    'courgette': { reason: 'Passes all 6 protocols. Most versatile vegetable on your plan. Boil on strict/dry days, pan-fry in oil on Sat/Sun, raw ribbons on dry eating days.', days: ['all days'] },
+    'zucchini': { reason: 'Same as courgette — fully allowed on all days.', days: ['all days'] },
+    'rocket': { reason: 'Arugula — passes all 6 protocols. 2.6g protein per 100g raw. Best raw protein source on your plan. Eat at every meal.', days: ['all days'] },
+    'arugula': { reason: 'Same as rocket — passes all 6 protocols.', days: ['all days'] },
+    'butter lettuce': { reason: 'Passes all 6 protocols. Use freely as volume filler on all days.', days: ['all days'] },
+    'lettuce': { reason: 'Butter/green leaf varieties allowed. Low FODMAP, low histamine, low oxalate.', days: ['all days'] },
+    'endive': { reason: 'Passes all 6 protocols. Slightly bitter. Very filling on dry eating days — eat raw.', days: ['all days'] },
+    'chicory': { reason: 'Same as endive — fully allowed.', days: ['all days'] },
+    'cucumber': { reason: 'Passes all 6 protocols. Eat freely — near zero calories, very hydrating.', days: ['all days'] },
+    'carrot': { reason: 'IMPORTANT PREP: boil carrots and DISCARD the cooking water to reduce oxalate. Then eat the carrot or roast it after boiling. Passes all protocols when prepared correctly.', days: ['strict/dry (boiled)','oil (boiled then roasted)'] },
+    'dinosaur kale': { reason: 'Lacinato/dinosaur kale ONLY — NOT curly kale (higher oxalate). 4.3g protein per 100g cooked. Passes all protocols. Steam and add oil on Sat/Sun.', days: ['oil days (cooked)'] },
+    'lacinato kale': { reason: 'Same as dinosaur kale — allowed. Steam and toss in olive oil on Sat/Sun only.', days: ['oil days'] },
+    'butternut squash': { reason: 'FODMAP limit: maximum 75g raw per meal. At this portion passes all protocols.', days: ['oil days (≤75g portion)'] },
+    'turnip': { reason: 'Passes all 6 protocols — low FODMAP, low histamine, low oxalate.', days: ['all days'] },
+    'beetroot': { reason: 'Fresh whole beetroot only — NOT pickled (histamine). Boil and discard cooking water. Medium oxalate — keep portions small.', days: ['oil days (small portion)'] },
+    'grapes': { reason: 'Fresh grapes only — not dried (raisins have higher histamine). Maximum 150g per day. Natural sugar fine — no added sugar rule applies to refined sugar.', days: ['all days (max 150g)'] },
+    'cantaloupe': { reason: 'Fresh cantaloupe melon. Cut ONLY when you are about to eat it — histamine rises quickly once cut. Passes all 6 protocols.', days: ['all days'] },
+    'blueberries': { reason: 'FRESH blueberries only — not frozen. Maximum 40g per day due to medium oxalate in larger amounts. Passes all protocols at this portion.', days: ['all days (max 40g)'] },
+    'mango': { reason: 'Fresh mango. Low-FODMAP portion = ½ cup (~80g). Do not eat overripe mango — histamine increases as fruit overripens.', days: ['all days (½ cup)'] },
+    'sea salt': { reason: 'Passes all 6 protocols. Use freely for seasoning. Critical for electrolytes on very low calorie days.', days: ['all days'] },
+    'parsley': { reason: 'Fresh parsley only — not dried (dried herbs concentrate histamine). Passes all protocols.', days: ['all days'] },
+    'thyme': { reason: 'Fresh thyme only. Passes all protocols.', days: ['all days'] },
+    'chives': { reason: 'Small amounts (1–2 tbsp). Green tops only. Passes all protocols.', days: ['all days (small amounts)'] },
+    'peppermint tea': { reason: 'Plain peppermint, no additives or flavouring. Passes all 6 protocols.', days: ['all days'] },
+    'rooibos': { reason: 'Plain rooibos tea — no flavouring, no additives. Passes all 6 protocols.', days: ['all days'] },
+    'water': { reason: 'Always permitted. Drink 2.5–3 litres daily — essential on very low calorie intake.', days: ['all days'] },
+  },
+  // OIL DAYS ONLY (Sat/Sun)
+  oil_only: {
+    'olive oil': { reason: 'Extra virgin olive oil. ONLY permitted on wine & oil days (Saturday, Sunday) and fish feast days. STRICTLY FORBIDDEN on strict fast days and dry eating days.', days: ['Sat · Sun · Fish feast days'] },
+    'coconut oil': { reason: 'Permitted on oil/wine days (Sat/Sun) and fish days only. Same restrictions as olive oil.', days: ['Sat · Sun · Fish feast days'] },
+  },
+  // FISH DAYS ONLY (Apr 7, Apr 12)
+  fish_only: {
+    'cod': { reason: 'Fresh cod — buy SAME MORNING from fishmonger. Cook within 2 hours. Discard all leftovers. ONLY permitted on Annunciation (Apr 7) and Palm Sunday (Apr 12). Never buy canned or frozen cod.', days: ['Apr 7 (Annunciation)', 'Apr 12 (Palm Sunday)'] },
+    'haddock': { reason: 'Fresh haddock — same rules as cod. Same-day fresh, cook immediately, no leftovers.', days: ['Apr 7', 'Apr 12'] },
+    'sole': { reason: 'Fresh sole or plaice — same rules apply. Very fresh only.', days: ['Apr 7', 'Apr 12'] },
+    'plaice': { reason: 'Fresh plaice — same rules. Buy from fishmonger same day.', days: ['Apr 7', 'Apr 12'] },
+    'salmon': { reason: 'Fresh salmon — must be same-day fresh. Salmon is particularly high in histamine when not ultra-fresh. Buy on morning of Apr 7 or Apr 12 only.', days: ['Apr 7', 'Apr 12'] },
+  },
+  // BANNED
+  banned: {
+    'rice': { reason: 'You specifically excluded rice from your plan. Use buckwheat as your carbohydrate instead — it has superior protein content and a complete amino acid profile.' },
+    'white rice': { reason: 'You specifically excluded rice from your plan.' },
+    'onion': { reason: 'You specifically excluded onion. All forms banned: raw onion, cooked onion, onion powder, dried onion, spring onion bulb. FODMAP issue + personal preference.' },
+    'garlic': { reason: 'High FODMAP — fructans. Eliminated. Even garlic-infused oil should be avoided if the garlic is present.' },
+    'lentils': { reason: 'High FODMAP + high oxalate. Eliminated despite being a common Lenten food.' },
+    'chickpeas': { reason: 'High FODMAP. Eliminated.' },
+    'beans': { reason: 'All beans: high FODMAP. Eliminated.' },
+    'black beans': { reason: 'High FODMAP. Eliminated.' },
+    'kidney beans': { reason: 'High FODMAP. Eliminated.' },
+    'tofu': { reason: 'Histamine trigger + high FODMAP (fructans in soy). Eliminated.' },
+    'tempeh': { reason: 'Fermented = very high histamine. Eliminated.' },
+    'edamame': { reason: 'High FODMAP + soy histamine issues. Eliminated.' },
+    'soy': { reason: 'All soy products: FODMAP + histamine. Eliminated.' },
+    'tomato': { reason: 'Strong histamine trigger and histamine liberator. Eliminated despite being a very common Lenten ingredient.' },
+    'tomatoes': { reason: 'Strong histamine trigger. Eliminated.' },
+    'spinach': { reason: 'VERY HIGH oxalate AND significant histamine. Double-eliminated.' },
+    'swiss chard': { reason: 'Very high oxalate. Eliminated.' },
+    'avocado': { reason: 'Strong histamine trigger. Eliminated.' },
+    'almonds': { reason: 'High oxalate (~122mg/100g). Eliminated.' },
+    'walnuts': { reason: 'High oxalate + histamine liberator. Eliminated.' },
+    'cashews': { reason: 'High oxalate. Eliminated.' },
+    'peanuts': { reason: 'High oxalate + histamine liberator. Eliminated.' },
+    'vinegar': { reason: 'All vinegar: high histamine (fermented). Eliminated.' },
+    'dairy': { reason: 'Eliminated — both Lenten rule and your personal restriction.' },
+    'milk': { reason: 'Dairy — eliminated for Lent.' },
+    'cheese': { reason: 'Dairy + aged = very high histamine. Double-eliminated.' },
+    'yogurt': { reason: 'Dairy + fermented = high histamine. Eliminated.' },
+    'butter': { reason: 'Dairy. Eliminated. Use olive oil on oil days instead.' },
+    'eggs': { reason: 'Eliminated during Lent — Lenten typikon rule. Allowed again at Pascha (Apr 19).' },
+    'chicken': { reason: 'All meat eliminated during Lent. Allowed again at Pascha (Apr 19).' },
+    'beef': { reason: 'All meat eliminated during Lent.' },
+    'lamb': { reason: 'All meat eliminated during Lent (traditionally broken with lamb at Pascha).' },
+    'pork': { reason: 'All meat eliminated during Lent.' },
+    'meat': { reason: 'ALL meat prohibited throughout Great Lent — Lenten typikon rule.' },
+    'wheat': { reason: 'Gluten — your restriction.' },
+    'pasta': { reason: 'Contains gluten. Eliminated.' },
+    'bread': { reason: 'Most bread contains gluten — eliminated. Plain buckwheat crackers (gluten-free, no additives) may be acceptable on dry days.' },
+    'alcohol': { reason: 'High histamine. Your histamine protocol overrides the typikon wine permission on Sat/Sun.' },
+    'wine': { reason: 'Typikon permits wine on Sat/Sun but it is a confirmed histamine trigger — omit entirely.' },
+    'sugar': { reason: 'Your restriction — eliminated in all forms including refined sugar, honey, syrups, agave.' },
+    'honey': { reason: 'Sugar restriction — eliminated.' },
+    'banana': { reason: 'Histamine liberator. Eliminated.' },
+    'lemon': { reason: 'Citrus — histamine trigger. Eliminated (test individually if you wish).' },
+    'orange': { reason: 'Citrus — histamine trigger. Eliminated.' },
+    'dried fruit': { reason: 'Dried fruit concentrates both histamine and sugar. Eliminated.' },
+    'mushrooms': { reason: 'Histamine liberator. Eliminated.' },
+    'cauliflower': { reason: 'High FODMAP. Eliminated.' },
+    'broccoli': { reason: 'High FODMAP in amounts >½ cup. Best avoided entirely for simplicity.' },
+    'asparagus': { reason: 'High FODMAP. Eliminated.' },
+    'sardines': { reason: 'Canned/tinned fish: very high histamine. Only same-day fresh fish on fish feast days (Apr 7, Apr 12).' },
+    'tuna': { reason: 'Canned tuna: very high histamine. Only fresh fish on fish days.' },
+    'smoked salmon': { reason: 'Smoked = high histamine. Only fresh salmon permitted on fish days.' },
+  }
+};
+
+function checkLocal(query) {
+  const q = query.toLowerCase().trim();
+  for (const [k, v] of Object.entries(LOCAL_FOOD.banned)) {
+    if (q.includes(k) || k.includes(q) || q === k) return { cat: 'banned', data: v };
+  }
+  for (const [k, v] of Object.entries(LOCAL_FOOD.fish_only)) {
+    if (q.includes(k) || k.includes(q)) return { cat: 'fish', data: v };
+  }
+  for (const [k, v] of Object.entries(LOCAL_FOOD.oil_only)) {
+    if (q.includes(k) || k.includes(q)) return { cat: 'oil_only', data: v };
+  }
+  for (const [k, v] of Object.entries(LOCAL_FOOD.allowed)) {
+    if (q.includes(k) || k.includes(q)) return { cat: 'allowed', data: v };
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════
+//  FOOD APIs
+// ═══════════════════════════════════════════
+let searchDebounce;
+
+function getUsdaKey() {
+  const saved = localStorage.getItem('usdaKey');
+  return saved || 'DEMO_KEY';
+}
+
+async function searchUSDA(query) {
+  const key = getUsdaKey();
+  const url = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${key}&query=${encodeURIComponent(query)}&pageSize=6&dataType=Foundation,SR Legacy`;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return null;
+    const data = await r.json();
+    return data.foods || [];
+  } catch { return null; }
+}
+
+async function searchOpenFoodFacts(query) {
+  const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=6&fields=product_name,brands,nutriments,quantity`;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return null;
+    const data = await r.json();
+    return (data.products || []).filter(p => p.product_name);
+  } catch { return null; }
+}
+
+function parseUsdaNutri(food) {
+  const n = {};
+  (food.foodNutrients || []).forEach(fn => {
+    const name = fn.nutrientName?.toLowerCase() || '';
+    if (name.includes('energy') && name.includes('kcal')) n.kcal = fn.value;
+    if (name === 'protein') n.protein = fn.value;
+    if (name.includes('total lipid') || name === 'fat') n.fat = fn.value;
+    if (name.includes('carbohydrate')) n.carbs = fn.value;
+    if (name.includes('fiber')) n.fiber = fn.value;
+    if (name.includes('sodium')) n.sodium = fn.value;
+  });
+  return n;
+}
+
+function parseOFFNutri(p) {
+  const nm = p.nutriments || {};
+  return {
+    kcal: nm['energy-kcal_100g'] || nm['energy-kcal'],
+    protein: nm['proteins_100g'],
+    fat: nm['fat_100g'],
+    carbs: nm['carbohydrates_100g'],
+    fiber: nm['fiber_100g'],
+    sodium: nm['sodium_100g'] ? (nm['sodium_100g'] * 1000).toFixed(0) : undefined
+  };
+}
+
+function renderNutri(name, nutri, source) {
+  const badge = source === 'usda'
+    ? `<span class="nutri-source ns-usda">USDA FoodData Central</span>`
+    : source === 'off'
+    ? `<span class="nutri-source ns-off">Open Food Facts</span>`
+    : `<span class="nutri-source ns-local">Local Database</span>`;
+
+  const fmt = (v, dec=1) => v != null ? parseFloat(v).toFixed(dec) : '—';
+  const panel = document.getElementById('nutriPanel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div class="nutri-header">
+      ${badge}
+      <div class="nutri-name">${name}</div>
+      <div class="nutri-serving">per 100g</div>
+    </div>
+    <div class="nutri-grid">
+      <div class="ns"><div class="ns-val">${fmt(nutri.kcal,0)}</div><div class="ns-unit">kcal</div><div class="ns-lbl">Energy</div></div>
+      <div class="ns"><div class="ns-val">${fmt(nutri.protein)}</div><div class="ns-unit">g</div><div class="ns-lbl">Protein</div></div>
+      <div class="ns"><div class="ns-val">${fmt(nutri.carbs)}</div><div class="ns-unit">g</div><div class="ns-lbl">Carbs</div></div>
+      <div class="ns"><div class="ns-val">${fmt(nutri.fat)}</div><div class="ns-unit">g</div><div class="ns-lbl">Fat</div></div>
+      <div class="ns"><div class="ns-val">${fmt(nutri.fiber)}</div><div class="ns-unit">g</div><div class="ns-lbl">Fibre</div></div>
+      <div class="ns"><div class="ns-val">${fmt(nutri.sodium,0)}</div><div class="ns-unit">mg</div><div class="ns-lbl">Sodium</div></div>
+    </div>`;
+}
+
+function showResult(cat, data, name, nutri, nutriSource) {
+  const card = document.getElementById('resultCard');
+  const icon = document.getElementById('rcIcon');
+  const verdict = document.getElementById('rcVerdict');
+  const reason = document.getElementById('rcReason');
+  const daysEl = document.getElementById('rcDays');
+  const nutriPanel = document.getElementById('nutriPanel');
+
+  card.className = 'result-card show';
+  nutriPanel.style.display = 'none';
+  daysEl.innerHTML = '';
+
+  if (cat === 'banned') {
+    card.classList.add('rc-banned');
+    icon.textContent = '🚫';
+    verdict.textContent = 'BANNED — Do not eat';
+    reason.textContent = data.reason;
+    daysEl.innerHTML = '<span class="dp dp-no">NOT ALLOWED ON ANY DAY</span>';
+  } else if (cat === 'fish') {
+    card.classList.add('rc-fish');
+    icon.textContent = '🐟';
+    verdict.textContent = 'FISH DAYS ONLY — Apr 7 & Apr 12';
+    reason.textContent = data.reason;
+    data.days?.forEach(d => daysEl.innerHTML += `<span class="dp dp-fish">${d}</span>`);
+  } else if (cat === 'oil_only') {
+    card.classList.add('rc-caution');
+    icon.textContent = '🫒';
+    verdict.textContent = 'OIL DAYS ONLY — Saturday & Sunday';
+    reason.textContent = data.reason;
+    data.days?.forEach(d => daysEl.innerHTML += `<span class="dp dp-caution">${d}</span>`);
+  } else if (cat === 'allowed') {
+    card.classList.add('rc-allowed');
+    icon.textContent = '✅';
+    verdict.textContent = 'ALLOWED — Safe to eat';
+    reason.textContent = data.reason;
+    data.days?.forEach(d => daysEl.innerHTML += `<span class="dp dp-ok">${d}</span>`);
+  } else {
+    card.classList.add('rc-unknown');
+    icon.textContent = '❓';
+    verdict.textContent = 'NOT IN DATABASE — Check carefully';
+    reason.textContent = `"${name}" is not in the local database. Always verify: no gluten, no dairy, no sugar, low histamine, low FODMAP, low oxalate, no rice, no onion. When in doubt — skip it.`;
+    daysEl.innerHTML = '<span class="dp dp-caution">VERIFY MANUALLY</span>';
+  }
+
+  if (nutri && (nutri.kcal || nutri.protein)) {
+    renderNutri(name, nutri, nutriSource);
+  }
+}
+
+let debounceTimer;
+function onFoodInput() {
+  clearTimeout(debounceTimer);
+  const q = document.getElementById('foodInput').value.trim();
+  if (q.length < 2) { document.getElementById('liveResults').classList.remove('show'); return; }
+  debounceTimer = setTimeout(() => liveSearch(q), 380);
+}
+
+async function liveSearch(q) {
+  const box = document.getElementById('liveResults');
+  box.innerHTML = '<div class="lr-loading"><span class="spinner"></span> Searching USDA database…</div>';
+  box.classList.add('show');
+
+  const usdaResults = await searchUSDA(q);
+  if (!usdaResults || usdaResults.length === 0) {
+    box.classList.remove('show');
+    return;
+  }
+
+  box.innerHTML = usdaResults.slice(0, 6).map((food, i) => {
+    const nutri = parseUsdaNutri(food);
+    const kcalStr = nutri.kcal ? `${Math.round(nutri.kcal)} kcal` : '';
+    const brand = food.brandOwner || food.dataType || '';
+    return `<div class="lr-item" onclick="selectFood('${(food.description||'').replace(/'/g,"\\'")}', ${JSON.stringify(nutri).replace(/"/g,'&quot;')}, 'usda')">
+      <div style="flex:1">
+        <div class="lr-name">${food.description}</div>
+        ${brand ? `<div class="lr-brand">${brand}</div>` : ''}
+      </div>
+      ${kcalStr ? `<div class="lr-kcal">${kcalStr}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function selectFood(name, nutri, source) {
+  document.getElementById('foodInput').value = name;
+  document.getElementById('liveResults').classList.remove('show');
+  const localResult = checkLocal(name);
+  showResult(
+    localResult ? localResult.cat : 'unknown',
+    localResult ? localResult.data : {},
+    name, nutri, source
+  );
+}
+
+async function doSearch() {
+  const q = document.getElementById('foodInput').value.trim();
+  if (!q) return;
+  document.getElementById('liveResults').classList.remove('show');
+
+  const localResult = checkLocal(q);
+
+  // Try USDA first
+  const usdaResults = await searchUSDA(q);
+  let nutri = null;
+  let nutriName = q;
+  let nutriSource = null;
+
+  if (usdaResults && usdaResults.length > 0) {
+    nutri = parseUsdaNutri(usdaResults[0]);
+    nutriName = usdaResults[0].description;
+    nutriSource = 'usda';
+  } else {
+    // Fallback to Open Food Facts
+    const offResults = await searchOpenFoodFacts(q);
+    if (offResults && offResults.length > 0) {
+      nutri = parseOFFNutri(offResults[0]);
+      nutriName = offResults[0].product_name;
+      nutriSource = 'off';
+    }
+  }
+
+  showResult(
+    localResult ? localResult.cat : 'unknown',
+    localResult ? localResult.data : {},
+    nutriName || q, nutri, nutriSource
+  );
+}
+
+function checkSpecific(query) {
+  document.getElementById('foodInput').value = query;
+  doSearch();
+  showTab('checker', document.querySelector('.tab-btn'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// USDA key management
+document.getElementById('usdaKeyInput').addEventListener('change', function() {
+  const key = this.value.trim();
+  if (key && key !== 'DEMO_KEY') {
+    localStorage.setItem('usdaKey', key);
+    document.getElementById('apiStatus').textContent = 'CUSTOM KEY';
+    document.getElementById('apiStatus').className = 'api-status as-custom';
+    toast('USDA API key saved ✓', 'ok');
+  }
+});
+
+// Pre-baked key — always active
+const BAKED_KEY = 'SJyTiYkEKLI5OFE8YCNOArhcFYc5JpaJmd1UbMVT';
+localStorage.setItem('usdaKey', BAKED_KEY);
+document.getElementById('usdaKeyInput').value = '••••••••••••••••••••••••••••••••••••••••';
+document.getElementById('usdaKeyInput').disabled = true;
+document.getElementById('usdaKeyInput').style.color = 'var(--text3)';
+document.getElementById('apiStatus').textContent = '✓ ACTIVE';
+document.getElementById('apiStatus').className = 'api-status as-custom';
+
+// ═══════════════════════════════════════════
+//  DATA STORE
+// ═══════════════════════════════════════════
+let db = {};
+try { db = JSON.parse(localStorage.getItem('lt2026') || '{}'); } catch{}
+function saveDB() { localStorage.setItem('lt2026', JSON.stringify(db)); }
+function dk(d) { const dt = d instanceof Date ? d : new Date(d); return dt.toISOString().slice(0,10); }
+function getDay(d) { return db[dk(d)] || { meals:[], sport:'', weight:null, notes:'' }; }
+function setDay(d, data) { db[dk(d)] = data; saveDB(); }
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+function fmtDate(d) {
+  return `${DAYS_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+function fmtShort(d) { return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`; }
+
+// ═══════════════════════════════════════════
+//  LOGGER
+// ═══════════════════════════════════════════
+let logDay = new Date();
+
+function renderLogger() {
+  document.getElementById('logDate').textContent = fmtDate(logDay).toUpperCase();
+  const ft = getFastType(logDay);
+  document.getElementById('logFastBadge').innerHTML = makeFastBadge(ft);
+  const day = getDay(logDay);
+  document.getElementById('weightInput').value = day.weight || '';
+  document.getElementById('sportInput').value = day.sport || '';
+  document.getElementById('notesInput').value = day.notes || '';
+  renderEntries();
+}
+
+function renderEntries() {
+  const day = getDay(logDay);
+  const el = document.getElementById('logEntries');
+  if (!day.meals.length && !day.sport && !day.weight) {
+    el.innerHTML = '<div class="le-empty">No entries yet for this day.</div>'; return;
+  }
+  el.innerHTML = '';
+  day.meals.forEach((m, i) => {
+    el.innerHTML += `<div class="le">
+      <span class="le-type">${m.type}</span>
+      <span class="le-food">${m.food}</span>
+      ${m.kcal ? `<span class="le-kcal">${m.kcal} kcal</span>` : ''}
+      <button class="le-del" onclick="delMeal(${i})">✕</button>
+    </div>`;
+  });
+  if (day.sport) el.innerHTML += `<div class="le"><span class="le-type" style="color:var(--green2)">SPORT</span><span class="le-food" style="color:var(--green2)">${day.sport}</span></div>`;
+  if (day.weight) el.innerHTML += `<div class="le"><span class="le-type" style="color:var(--accent)">WEIGHT</span><span class="le-food cell-weight">${day.weight} kg</span></div>`;
+}
+
+function addMeal() {
+  const food = document.getElementById('mealInput').value.trim();
+  if (!food) return;
+  const type = document.getElementById('mealType').value;
+  const kcal = document.getElementById('mealKcal').value;
+  const day = getDay(logDay);
+  day.meals.push({ type, food, kcal: kcal ? parseInt(kcal) : null });
+  setDay(logDay, day);
+  document.getElementById('mealInput').value = '';
+  document.getElementById('mealKcal').value = '';
+  renderEntries();
+  toast('Meal added ✓', 'ok');
+}
+
+function delMeal(i) {
+  const day = getDay(logDay);
+  day.meals.splice(i, 1);
+  setDay(logDay, day);
+  renderEntries();
+}
+
+function saveDay() {
+  const weight = parseFloat(document.getElementById('weightInput').value) || null;
+  const sport = document.getElementById('sportInput').value.trim();
+  const notes = document.getElementById('notesInput').value.trim();
+  const day = getDay(logDay);
+  day.weight = weight;
+  day.sport = sport;
+  day.notes = notes;
+  setDay(logDay, day);
+  renderEntries();
+  renderWeekly();
+  toast('Day saved ✓', 'ok');
+}
+
+function changeDay(delta) {
+  logDay = new Date(logDay);
+  logDay.setDate(logDay.getDate() + delta);
+  renderLogger();
+}
+function goToday() { logDay = new Date(); renderLogger(); }
+
+// ═══════════════════════════════════════════
+//  WEEKLY GRID
+// ═══════════════════════════════════════════
+let weekOffset = 0;
+
+function getMon(offset) {
+  const now = new Date();
+  const dow = now.getDay();
+  const diff = dow === 0 ? -6 : 1 - dow;
+  const mon = new Date(now);
+  mon.setDate(now.getDate() + diff + offset * 7);
+  mon.setHours(0,0,0,0);
+  return mon;
+}
+
+function renderWeekly() {
+  const mon = getMon(weekOffset);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const today = dk(new Date());
+
+  document.getElementById('weekTitle').textContent =
+    `${fmtShort(mon).toUpperCase()} — ${fmtShort(sun).toUpperCase()}`;
+  document.getElementById('wkStart').textContent = fmtShort(mon);
+  document.getElementById('wkEnd').textContent = fmtShort(sun);
+
+  const DAY_SHORT = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let firstW = null, lastW = null;
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    const ft = getFastType(d);
+    const isToday = dk(d) === today;
+    const cls = isToday ? ' today-col' : '';
+
+    document.getElementById(`gh${i}`).innerHTML =
+      `<span>${DAY_SHORT[i]} ${d.getDate()}/${d.getMonth()+1}</span><br>${makeFastBadge(ft).replace('ft-badge','ft-badge').replace(/style="[^"]*"/,'')}`;
+    document.getElementById(`gh${i}`).className = cls ? 'today-col' : '';
+
+    const data = getDay(d);
+    const B = data.meals.filter(m=>m.type==='BREAKFAST').map(m=>m.food).join(', ');
+    const L = data.meals.filter(m=>m.type==='LUNCH'||m.type==='SNACK').map(m=>m.food).join(', ');
+    const D = data.meals.filter(m=>m.type==='DINNER').map(m=>m.food).join(', ');
+
+    document.getElementById(`g${i}B`).textContent = B;
+    document.getElementById(`g${i}L`).textContent = L;
+    document.getElementById(`g${i}D`).textContent = D;
+    document.getElementById(`g${i}S`).textContent = data.sport || '';
+    document.getElementById(`g${i}W`).textContent = data.weight ? `${data.weight} kg` : '';
+
+    for (const r of ['B','L','D','S','W']) {
+      document.getElementById(`g${i}${r}`).className = `${r==='S'?'cell-sport':r==='W'?'cell-weight':''}${cls}`;
+    }
+
+    if (data.weight) {
+      if (firstW === null) firstW = data.weight;
+      lastW = data.weight;
+    }
+  }
+
+  document.getElementById('wkWS').textContent = firstW ? `${firstW} kg` : '—';
+  document.getElementById('wkWE').textContent = lastW ? `${lastW} kg` : '—';
+  if (firstW !== null && lastW !== null) {
+    const delta = (lastW - firstW).toFixed(1);
+    const el = document.getElementById('wkDelta');
+    el.textContent = `${delta > 0 ? '+' : ''}${delta} kg`;
+    el.className = `wks-val ${parseFloat(delta) > 0 ? 'delta-pos' : parseFloat(delta) < 0 ? 'delta-neg' : 'delta-zero'}`;
+  } else {
+    document.getElementById('wkDelta').textContent = '—';
+    document.getElementById('wkDelta').className = 'wks-val delta-zero';
+  }
+}
+
+function changeWeek(d) { weekOffset += d; renderWeekly(); }
+
+// ═══════════════════════════════════════════
+//  CHART
+// ═══════════════════════════════════════════
+let chartMonth = new Date();
+let weightChart = null;
+
+function renderChart() {
+  const month = chartMonth.getMonth();
+  const year = chartMonth.getFullYear();
+  document.getElementById('chartMonthLabel').textContent = `${MONTHS[month].toUpperCase()} ${year}`;
+  document.getElementById('chartTitle').textContent = `WEIGHT IN ${String(month+1).padStart(2,'0')} · ${year}`;
+
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const labels = [], data = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(year, month, d);
+    labels.push(`${d}/${month+1}`);
+    data.push(getDay(dt).weight || null);
+  }
+
+  // Trend line
+  const pts = data.map((v,i) => v !== null ? {x:i,y:v} : null).filter(Boolean);
+  let trend = new Array(daysInMonth).fill(null);
+  if (pts.length >= 2) {
+    const n = pts.length;
+    const sx = pts.reduce((a,p)=>a+p.x,0), sy = pts.reduce((a,p)=>a+p.y,0);
+    const sxy = pts.reduce((a,p)=>a+p.x*p.y,0), sxx = pts.reduce((a,p)=>a+p.x*p.x,0);
+    const m2 = (n*sxy-sx*sy)/(n*sxx-sx*sx);
+    const b = (sy-m2*sx)/n;
+    trend = data.map((_,i) => +((m2*i+b).toFixed(2)));
+  }
+
+  const ctx = document.getElementById('weightChart').getContext('2d');
+  if (weightChart) weightChart.destroy();
+  weightChart = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: [
+      { label:'Weight', data, borderColor:'#b03028', backgroundColor:'rgba(176,48,40,.06)',
+        pointBackgroundColor:'#b03028', pointBorderColor:'#fff', pointBorderWidth:2,
+        pointRadius:5, pointHoverRadius:7, tension:0.12, spanGaps:false },
+      { label:'Trend', data:trend, borderColor:'#b8b0a0', pointRadius:0,
+        borderDash:[5,5], borderWidth:1.5, tension:0 }
+    ]},
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins: {
+        legend: { display:false },
+        tooltip: {
+          backgroundColor:'#ffffff', borderColor:'#ddd9d0', borderWidth:1,
+          titleColor:'#4a4438', bodyColor:'#1a1714',
+          titleFont:{family:'Courier Prime',size:10}, bodyFont:{family:'Nunito Sans',size:13},
+          callbacks: { label: c => c.parsed.y !== null ? `${c.parsed.y} kg` : '' }
+        }
+      },
+      scales: {
+        x: { ticks:{color:'#8a8070',font:{family:'Courier Prime',size:9},maxRotation:45}, grid:{color:'#f0ede7'} },
+        y: { ticks:{color:'#8a8070',font:{family:'Courier Prime',size:10},callback:v=>`${v} kg`}, grid:{color:'#f0ede7'} }
+      }
+    }
+  });
+
+  const valid = data.filter(v=>v!==null);
+  const statsEl = document.getElementById('chartStats');
+  if (valid.length) {
+    const avg = (valid.reduce((a,b)=>a+b,0)/valid.length).toFixed(1);
+    const min = Math.min(...valid), max = Math.max(...valid);
+    const delta = (valid[valid.length-1]-valid[0]).toFixed(1);
+    const dClass = parseFloat(delta) < 0 ? 'delta-neg' : parseFloat(delta) > 0 ? 'delta-pos' : 'delta-zero';
+    statsEl.innerHTML = `
+      <div class="cstat"><div class="cstat-label">Entries</div><div class="cstat-val">${valid.length} days</div></div>
+      <div class="cstat"><div class="cstat-label">Average</div><div class="cstat-val" style="color:var(--accent)">${avg} kg</div></div>
+      <div class="cstat"><div class="cstat-label">Low</div><div class="cstat-val" style="color:var(--green2)">${min} kg</div></div>
+      <div class="cstat"><div class="cstat-label">High</div><div class="cstat-val" style="color:var(--red2)">${max} kg</div></div>
+      <div class="cstat"><div class="cstat-label">Delta</div><div class="cstat-val ${dClass}">${parseFloat(delta)>0?'+':''}${delta} kg</div></div>`;
+  } else {
+    statsEl.innerHTML = '<div class="cstat" style="grid-column:1/-1"><div class="cstat-label">No weight data logged for this month yet.</div></div>';
+  }
+}
+
+function changeChartMonth(delta) {
+  chartMonth = new Date(chartMonth.getFullYear(), chartMonth.getMonth()+delta, 1);
+  renderChart();
+}
+
+// ═══════════════════════════════════════════
+//  GOOGLE SHEETS
+// ═══════════════════════════════════════════
+function saveSheetsUrl() {
+  const url = document.getElementById('sheetsUrl').value.trim();
+  if (!url) return;
+  localStorage.setItem('sheetsUrl', url);
+  document.getElementById('sheetsUrlStatus').innerHTML =
+    `<span style="font-family:var(--font-mono);font-size:.58rem;color:var(--green2);">✓ URL saved</span>`;
+  toast('Sheets URL saved ✓', 'ok');
+}
+
+async function pushWeekToSheets() {
+  const url = localStorage.getItem('sheetsUrl');
+  if (!url) { toast('No Sheets URL — set it in Google Sheets tab', 'err'); return; }
+  const mon = getMon(weekOffset);
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    days.push({ date: dk(d), ...getDay(d) });
+  }
+  const weights = days.map(d=>d.weight).filter(Boolean);
+  const payload = { action:'writeWeek', weekStart:dk(mon), weekEnd:dk(new Date(mon.getTime()+6*864e5)),
+    weightStart:weights[0]||null, weightEnd:weights[weights.length-1]||null,
+    weightDelta:weights.length>=2 ? +(weights[weights.length-1]-weights[0]).toFixed(1) : null, days };
+  setSyncStatus('pending','Pushing week to Sheets…');
+  try {
+    await fetch(url, { method:'POST', body:JSON.stringify(payload) });
+    setSyncStatus('ok',`✓ Week pushed (${new Date().toLocaleTimeString()})`);
+    toast('Week pushed to Sheets ✓', 'ok');
+  } catch(e) { setSyncStatus('err','Connection failed — check URL'); toast('Push failed','err'); }
+}
+
+async function pushAllToSheets() {
+  const url = localStorage.getItem('sheetsUrl');
+  if (!url) { toast('No Sheets URL set', 'err'); return; }
+  setSyncStatus('pending','Pushing all data…');
+  try {
+    await fetch(url, { method:'POST', body:JSON.stringify({ action:'writeAll', data:db }) });
+    setSyncStatus('ok',`✓ All data pushed (${new Date().toLocaleTimeString()})`);
+    toast('All data synced ✓', 'ok');
+  } catch { setSyncStatus('err','Failed'); toast('Push failed','err'); }
+}
+
+async function testSheets() {
+  const url = localStorage.getItem('sheetsUrl');
+  if (!url) { toast('No Sheets URL set', 'err'); return; }
+  setSyncStatus('pending','Testing connection…');
+  try {
+    await fetch(url + '?action=ping');
+    setSyncStatus('ok',`✓ Connected (${new Date().toLocaleTimeString()})`);
+    toast('Connection OK ✓', 'ok');
+  } catch { setSyncStatus('err','Cannot reach Sheets — check URL & deployment'); }
+}
+
+function setSyncStatus(type, msg) {
+  const colors = { ok:'var(--green2)', pending:'var(--amber)', err:'var(--red2)' };
+  document.getElementById('syncStatus').innerHTML =
+    `<span style="font-family:var(--font-mono);font-size:.62rem;color:${colors[type]||'var(--text3)'}">${msg}</span>`;
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `lenten-tracker-${dk(new Date())}.json`;
+  a.click();
+  toast('JSON backup downloaded ✓', 'ok');
+}
+
+function clearAll() {
+  if (!confirm('Delete ALL logged data? This cannot be undone.')) return;
+  db = {}; saveDB(); renderLogger(); renderWeekly(); renderChart();
+  toast('All data cleared', 'ok');
+}
+
+// Apps Script code
+const APPS_SCRIPT_CODE = `// ☩ LENTEN TRACKER 2026 — Google Apps Script
+// Paste into Extensions > Apps Script in your Google Sheet
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (data.action === 'writeWeek') writeWeek(ss, data);
+    else if (data.action === 'writeAll') writeAll(ss, data.data);
+    return ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+  } catch(err) {
+    return ContentService.createTextOutput('ERROR: ' + err.message);
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput('CONNECTED').setMimeType(ContentService.MimeType.TEXT);
+}
+
+function writeWeek(ss, data) {
+  const name = 'Week ' + data.weekStart;
+  let sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+  sheet.clearContents();
+  const days = data.days || [];
+  const labels = days.map(d => {
+    const dt = new Date(d.date);
+    const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    return names[dt.getDay()] + ' ' + dt.getDate() + '/' + (dt.getMonth()+1);
+  });
+
+  sheet.getRange('A1').setValue('WEEK START'); sheet.getRange('B1').setValue(data.weekStart);
+  sheet.getRange('E1').setValue('WEIGHT START'); sheet.getRange('G1').setValue(data.weightStart ? data.weightStart + ' kg' : '');
+  sheet.getRange('H1').setValue('WEIGHT DELTA'); sheet.getRange('I1').setValue(data.weightDelta !== null ? (data.weightDelta > 0 ? '+' : '') + data.weightDelta + ' kg' : '0.0 kg');
+  sheet.getRange('A2').setValue('WEEK END'); sheet.getRange('B2').setValue(data.weekEnd);
+  sheet.getRange('E2').setValue('WEIGHT END'); sheet.getRange('G2').setValue(data.weightEnd ? data.weightEnd + ' kg' : '');
+
+  sheet.getRange(3,1,1,8).setValues([['', ...labels]]).setFontWeight('bold');
+
+  const rows = [
+    { label:'BREAKFAST', key:'BREAKFAST' }, { label:'LUNCH', key:'LUNCH' },
+    { label:'DINNER', key:'DINNER' }, { label:'SPORTS', key:'sport' }, { label:'weight', key:'weight' }
+  ];
+  rows.forEach(({ label, key }, ri) => {
+    const row = [label, ...days.map(d => {
+      if (key === 'sport') return d.sport || '';
+      if (key === 'weight') return d.weight ? d.weight + ' kg' : '';
+      const meals = (d.meals || []).filter(m => m.type === key);
+      return meals.map(m => m.food).join(', ');
+    })];
+    sheet.getRange(4+ri, 1, 1, 8).setValues([row]);
+  });
+  sheet.getRange('A3:H8').setBorder(true,true,true,true,true,true);
+  sheet.autoResizeColumns(1,8);
+}
+
+function writeAll(ss, allData) {
+  // Group by month for weight charts
+  const byMonth = {};
+  Object.entries(allData).forEach(([date, day]) => {
+    if (!day.weight) return;
+    const dt = new Date(date);
+    const key = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0');
+    if (!byMonth[key]) byMonth[key] = [];
+    byMonth[key].push({ date, weight: day.weight });
+  });
+
+  Object.entries(byMonth).forEach(([key, entries]) => {
+    const name = 'Weight ' + key;
+    let sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+    sheet.clearContents();
+    sheet.getRange(1,1,1,3).setValues([['DATE','WEIGHT','DELTA']]).setFontWeight('bold');
+    let prev = null;
+    entries.forEach((e, i) => {
+      const delta = prev !== null ? (e.weight - prev).toFixed(1) : '0.0';
+      sheet.getRange(i+2,1,1,3).setValues([[e.date, e.weight + ' kg', delta + ' kg']]);
+      prev = e.weight;
+    });
+    const lastRow = entries.length + 1;
+    const charts = sheet.getCharts(); charts.forEach(c => sheet.removeChart(c));
+    const chart = sheet.newChart()
+      .setChartType(Charts.ChartType.LINE)
+      .addRange(sheet.getRange(1,1,lastRow,2))
+      .setPosition(2, 5, 0, 0)
+      .setOption('title', 'WEIGHT IN ' + key)
+      .setOption('series', {0:{color:'red',pointSize:5}})
+      .setOption('trendlines', {0:{color:'grey',lineWidth:1}})
+      .build();
+    sheet.insertChart(chart);
+  });
+
+  // Write all weekly sheets
+  const byWeek = {};
+  Object.entries(allData).forEach(([date, day]) => {
+    const dt = new Date(date);
+    const dow = dt.getDay();
+    const diff = dow === 0 ? -6 : 1 - dow;
+    const mon = new Date(dt); mon.setDate(dt.getDate() + diff);
+    const wk = mon.toISOString().slice(0,10);
+    if (!byWeek[wk]) byWeek[wk] = [];
+    byWeek[wk].push({ date, ...day });
+  });
+  Object.entries(byWeek).forEach(([wkStart, days]) => {
+    days.sort((a,b) => a.date.localeCompare(b.date));
+    while (days.length < 7) days.push({ date:'', meals:[], sport:'', weight:null });
+    const ws = days.find(d=>d.weight), we = [...days].reverse().find(d=>d.weight);
+    const wkEnd = days[6]?.date || '';
+    const delta = (ws && we) ? +(we.weight - ws.weight).toFixed(1) : null;
+    writeWeek(ss, { weekStart:wkStart, weekEnd:wkEnd, weightStart:ws?.weight||null,
+      weightEnd:we?.weight||null, weightDelta:delta, days });
+  });
+}`;
+
+document.getElementById('appsScriptCode').textContent = APPS_SCRIPT_CODE;
+
+function copyScript() {
+  navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => toast('Apps Script code copied ✓', 'ok'));
+}
+
+const savedSheetsUrl = localStorage.getItem('sheetsUrl');
+if (savedSheetsUrl) document.getElementById('sheetsUrl').value = savedSheetsUrl;
+
+// ═══════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  else document.querySelector('.tab-btn').classList.add('active');
+  if (id==='weekly') renderWeekly();
+  if (id==='chart') renderChart();
+  if (id==='logger') renderLogger();
+}
+
+// ═══════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════
+let toastTmr;
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  clearTimeout(toastTmr);
+  el.textContent = msg;
+  el.className = `toast show t-${type}`;
+  toastTmr = setTimeout(()=>el.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+(function init() {
+  const now = new Date();
+  document.getElementById('headerDate').textContent =
+    `${DAYS_LONG[now.getDay()].toUpperCase()} ${now.getDate()} ${MONTHS[now.getMonth()].toUpperCase()} ${now.getFullYear()}`;
+  renderLogger();
+})();
+</script>
+</body>
+</html>
